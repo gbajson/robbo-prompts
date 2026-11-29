@@ -13,6 +13,12 @@
 # (labels "GoatFlow customer login" and "GoatFlow customer password") and the
 # agent Saul ("GoatFlow agent login", "GoatFlow agent password").
 #
+# The goal names no one: the passwords of the demo are the first names of
+# the users ("Emma"), and a value of the vault is hidden wherever it shows
+# (the goal, the page) as its key, so "thank Emma" read as "thank
+# {{goatflow_customer_password}}" and the agent filled the password into the
+# ticket.
+#
 # This is the business case played on Robbo's landing page: a customer reports
 # a bug, the help desk answers it.
 
@@ -21,19 +27,19 @@
   login: true
   goal: >
     On the GoatFlow demo help desk, open
-    https://goatflow-demo.gibbsoft.com/customer and log in as the customer
-    Emma. Submit a new support request: subject "Invoice PDF download fails
+    https://goatflow-demo.gibbsoft.com/customer and log in as the customer.
+    Submit a new support request: subject "Invoice PDF download fails
     with error 500", message: since 28 Nov the "Download PDF" button on
     invoice INV-2026-1043 returns error 500, I tried Chrome and Edge and I
     must pay by 5 Dec. Then open https://goatflow-demo.gibbsoft.com in a new
-    tab, log in as the agent Saul, find the ticket you just submitted and
-    reply to it as the agent: thank Emma, say the billing team is looking into
+    tab, log in as the agent, find the ticket you just submitted and
+    reply to it as the agent: thank the customer, say the billing team is looking into
     it and will send the PDF by email today. Answer with the number of the
     ticket and the text of your reply.
   expect: '(?is)\d{5,}.*billing team'
   undo: >
     On the GoatFlow demo help desk open https://goatflow-demo.gibbsoft.com,
-    log in as the agent Saul and close every open ticket with the subject
+    log in as the agent and close every open ticket with the subject
     "Invoice PDF download fails with error 500".
   timeout: 1800
   long: true
