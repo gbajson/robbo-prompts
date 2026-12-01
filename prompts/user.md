@@ -16,6 +16,9 @@ Firefox window title now: {{.Title}}
 {{- if .Address}}
 Page address now: {{.Address}}
 {{- end}}
+{{- if .Tabs}}
+Tabs of this run: {{.Tabs}}
+{{- end}}
 {{- if .Page}}
 Page scrolled: {{.Page}}
 {{- end}}
