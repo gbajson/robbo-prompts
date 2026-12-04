@@ -1,0 +1,52 @@
+# What Robbo can do on ryanair.com as an API (Robbo's plans/tools.md): typed
+# inputs, the schema of the output and hints for each input. Written by
+# hand from a recording of a search (2026-12-04): the field "Z", the list of
+# airports, the calendar, the passengers' panel, "Szukaj".
+
+- id: ryanair.search-flights
+  description: Find the flights between two places on a day, with their times and prices
+  kind: read
+  start: https://www.ryanair.com/pl/pl
+  inputs:
+    from:      {type: place, required: true, label: "Z", description: "the airport or city to fly from"}
+    to:        {type: place, required: true, label: "Do", description: "the airport or city to fly to"}
+    departure: {type: date, required: true, description: "the day of the flight there"}
+    return:    {type: date, description: "the day of the flight back; none: one way"}
+    adults:    {type: int, default: 1, min: 1, max: 25}
+    children:  {type: int, default: 0, min: 0, max: 24, description: "2 to 11 years"}
+    infants:   {type: int, default: 0, min: 0, max: 18, description: "under 2 years"}
+  output:
+    type: list
+    items:
+      date: date
+      departure_time: time
+      arrival_time: time
+      price: money
+      flight_number?: text
+  instructions:
+    traps: >-
+      A cookie banner may cover the form; a notice with "Rozumiem" closes
+      with it. "Tylko w jedną stronę" (one way) is a choice above the form.
+    from: >-
+      Click the field "Z", type the city, choose the airport from the list
+      that opens under it; "<Miasto> (Wszystkie lotniska)" takes all its
+      airports. Enter does not choose.
+    to: The field "Do" works as "Z" and opens after "Z" is chosen.
+    departure: >-
+      The calendar opens after both places; a day is a button named like
+      "17 grudnia 2026"; "Dalej" moves to the next month. A day that cannot
+      be chosen has no flight.
+    return: The second day chosen in the same calendar is the flight back.
+    adults: >-
+      "Pasażerowie" opens a panel; "Zwiększ liczbę osób dorosłych" adds an
+      adult, "Zmniejsz" removes one; "Gotowe" closes the panel.
+    children: In the same panel, "Zwiększ liczbę dzieci".
+    infants: In the same panel, the line of infants ("Niemowlęta").
+    submit: Click "Szukaj"; the results page opens.
+    output: >-
+      The results page has a strip of days at the top, each with its lowest
+      price, and under it the flights of the chosen day, each with its times
+      and price. Answer the flights of the departure day.
+  examples:
+    - inputs: {from: Kraków, to: Rzym, departure: +14d}
+      check: {min_items: 1, price: ">0"}
