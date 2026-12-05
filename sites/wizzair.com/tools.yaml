@@ -1,0 +1,59 @@
+# What Robbo can do on wizzair.com as an API (Robbo's plans/tools.md): typed
+# inputs, the schema of the output and hints. Taught by a user (2026-12-05)
+# and made official: the results page of Wizz Air opens straight from its
+# address, so the tool needs no form.
+
+- id: wizzair.search-for-flights-on-wizz
+  description: Search for flights on Wizz Air
+  kind: read
+  start: https://www.wizzair.com/en-gb/booking/select-flight/{origin}/{destination}/{departure_date}/{return_date}/{adults}/{teens}/{children}/null
+  inputs:
+    adults:
+        type: int
+        required: true
+        label: Number of adult passengers
+    children:
+        type: int
+        default: 0
+        label: Number of child passengers
+    departure_date:
+        type: date
+        required: true
+        label: Departure date
+    destination:
+        type: text
+        required: true
+        label: Destination airport code
+        description: the IATA code of the airport or city to fly to (ROM for all of Rome)
+    origin:
+        type: text
+        required: true
+        label: Origin airport code
+        description: the IATA code of the airport or city to fly from (WAW for Warsaw Chopin)
+    return_date:
+        type: date
+        label: Return date
+        description: the day of the flight back; none, one way
+        empty: "null"
+    teens:
+        type: int
+        default: 0
+        label: Number of teen passengers
+  output:
+    type: list
+    items:
+        price: money
+        departure_date: date
+        departure_time: time
+  instructions:
+    start: The start address opens the results for the values; read them there.
+  examples:
+    - inputs:
+        adults: 1
+        departure_date: +7d
+        origin: WAW
+        destination: ROM
+      check:
+        min_items: 1
+        departure_date: nonempty
+        departure_time: nonempty
