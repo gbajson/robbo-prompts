@@ -1,15 +1,16 @@
 # What Robbo can do on ryanair.com as an API (Robbo's plans/tools.md): typed
 # inputs, the schema of the output and hints for each input. Written by
-# hand from a recording of a search (2026-12-04): the field "Z", the list of
-# airports, the calendar, the passengers' panel, "Szukaj".
+# hand from a recording of a search (2026-12-04), moved to the English site
+# (2026-12-06): its list of airports knows the English names of the cities
+# only ("Londyn" on /pl/pl, "London" here), and Robbo's Firefox is English.
 
 - id: ryanair.search-flights
   description: Find the flights between two places on a day, with their times and prices
   kind: read
-  start: https://www.ryanair.com/pl/pl
+  start: https://www.ryanair.com/gb/en
   inputs:
-    from:      {type: place, required: true, label: "Z", description: "the airport or city to fly from"}
-    to:        {type: place, required: true, label: "Do", description: "the airport or city to fly to"}
+    from:      {type: place, required: true, label: "From", description: "the airport or city to fly from, its English name"}
+    to:        {type: place, required: true, label: "To", description: "the airport or city to fly to, its English name"}
     departure: {type: date, required: true, description: "the day of the flight there"}
     return:    {type: date, description: "the day of the flight back; none: one way"}
     adults:    {type: int, default: 1, min: 1, max: 25}
@@ -25,28 +26,31 @@
       flight_number?: text
   instructions:
     traps: >-
-      A cookie banner may cover the form; a notice with "Rozumiem" closes
-      with it. "Tylko w jedną stronę" (one way) is a choice above the form.
+      A cookie banner may cover the form: accept it. "One way" is a choice
+      above the form ("Return trip" is chosen at first).
     from: >-
-      Click the field "Z", type the city, choose the airport from the list
-      that opens under it; "<Miasto> (Wszystkie lotniska)" takes all its
-      airports. Enter does not choose.
-    to: The field "Do" works as "Z" and opens after "Z" is chosen.
+      Click the field "From" ("Departure"), type the English name of the
+      city (London, Rome, Milan, Krakow), wait for the list and choose the
+      airport from it; "<City> (All Airports)" takes all its airports. A
+      name the list does not know leaves it showing countries: then click
+      the country ("United Kingdom") and choose the airport from "Pick an
+      airport". Enter does not choose.
+    to: The field "To" ("Destination") works as "From" and opens after "From" is chosen.
     departure: >-
       The calendar opens after both places; a day is a button named like
-      "17 grudnia 2026"; "Dalej" moves to the next month. A day that cannot
-      be chosen has no flight.
+      "11 December 2026"; the strip of months above it moves to a later
+      month. A day that cannot be chosen has no flight.
     return: The second day chosen in the same calendar is the flight back.
     adults: >-
-      "Pasażerowie" opens a panel; "Zwiększ liczbę osób dorosłych" adds an
-      adult, "Zmniejsz" removes one; "Gotowe" closes the panel.
-    children: In the same panel, "Zwiększ liczbę dzieci".
-    infants: In the same panel, the line of infants ("Niemowlęta").
-    submit: Click "Szukaj"; the results page opens.
+      "Passengers" opens a panel; "Increase adults" adds an adult,
+      "Decrease adults" removes one; "Done" closes the panel.
+    children: In the same panel, "Increase children" (2-11 years).
+    infants: In the same panel, "Increase infant" (under 2 years).
+    submit: Click "Search"; the results page opens.
     output: >-
       The results page has a strip of days at the top, each with its lowest
       price, and under it the flights of the chosen day, each with its times
       and price. Answer the flights of the departure day.
   examples:
-    - inputs: {from: Kraków, to: Rzym, departure: +14d}
+    - inputs: {from: Krakow, to: London, departure: +14d}
       check: {min_items: 1, price: ">0"}
