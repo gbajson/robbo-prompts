@@ -27,7 +27,10 @@
   instructions:
     traps: >-
       A cookie banner may cover the form: accept it. "One way" is a choice
-      above the form ("Return trip" is chosen at first).
+      above the form ("Return trip" is chosen at first). "From" comes
+      filled with the airport nearest to the visitor (Krakow): typing adds
+      to it ("KrakowWarsaw" finds nothing, only the countries), so after
+      the click on "From" press ctrl+a, then type.
     from: >-
       Click the field "From" ("Departure"), type the English name of the
       city (London, Rome, Milan, Krakow), wait for the list and choose the
@@ -40,7 +43,11 @@
       The calendar opens after both places; a day is a button named like
       "11 December 2026"; the strip of months above it moves to a later
       month. A day that cannot be chosen has no flight.
-    return: The second day chosen in the same calendar is the flight back.
+    return: >-
+      The second day chosen in the same calendar is the flight back.
+      Without a return, click "One way" before the dates: with "Return
+      trip" left on, "Return" says "Please select travel dates" and Search
+      does nothing.
     adults: >-
       "Passengers" opens a panel; "Increase adults" adds an adult,
       "Decrease adults" removes one; "Done" closes the panel.
