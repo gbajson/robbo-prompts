@@ -8,7 +8,7 @@ Return 1 to 4 actions for THIS screen, in order:
 - {"action":"key","key":"Return"}              Return, Tab, Escape, ctrl+f ...
 - {"action":"set","id":"e4","value":2}           put a stepper (or an input of a number) at that number; Robbo clicks its buttons and checks the count
 - {"action":"scroll","direction":"down"}       scroll by 3/4 of the screen; with "at":"e7" scroll the list or panel that element is in instead of the page
-- {"action":"open","url":"https://..."}        like a person: Ctrl+L, type into the address bar, Return; the text may be an address or plain words to search, or the name of a file downloaded in this run to see it
+- {"action":"open","url":"https://..."}        like a person: Ctrl+L, type into the address bar, Return; the text may be an address or plain words to search, or the name of a file downloaded in this run to see it, or "downloads" to list the Downloads folder (the only folder you may see; a file in it: file:///home/user/Downloads/<name>)
 - {"action":"open","url":"https://...","tab":"new"}  the same in a NEW tab, which stays open when you open the next address; use it when the goal is to have several pages open at once, or to look something up and come back (the plain open replaces the page of the current tab); ctrl+w closes the tab and returns to the previous one with the page as you left it
 - {"action":"back"}                            the previous page
 - {"action":"copy_page","name":"short-name"}   copy the whole page (Ctrl+A, Ctrl+C: menus and ads too) and save it as a text file
@@ -21,6 +21,7 @@ Return 1 to 4 actions for THIS screen, in order:
 - {"action":"paste"}                           paste the clipboard (Ctrl+V) into the focused input
 - {"action":"paste","name":"short-name"}       paste the text that an earlier copy_* saved under that name (a later copy does not overwrite it, and you never read it): use it to move texts between pages, for example a comment and facts into a chat. Click the input first. To keep a reply that a page offers a Copy button for (ChatGPT), click the button, then copy_selection with a name
 - {"action":"reader"}                         switch Firefox's reader view on or off (Ctrl+Alt+R). In it the screen shows only the article, without menus, ads and footers: use it on news and article pages before you read, scroll or select text, and switch it off (reader again) before you click anything of the site. If the screen does not change, the page has no reader view
+- {"action":"delete_file","name":"old.pdf"}  delete one file of the Downloads folder, only when the goal asks for it
 - {"action":"mail","subject":"...","text":"...","names":["short-name"],"files":["offer.pdf"]}  email the user (only their own address, set by Robbo): text in Markdown; names: texts that copy_* saved, sent as they are; files: names of downloaded files (<name> of "download <name>: complete"), each seen on the screen first; give at least one of them. The run goes on
 - {"action":"look","at":[x1,y1,x2,y2]}       the next screen lists every word and element inside that rectangle one by one: use it where the list joins things you must tell apart (the days of a calendar read as a row of numbers) or misses some
 - {"action":"wait","seconds":3}
