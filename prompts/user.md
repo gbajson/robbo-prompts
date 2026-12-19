@@ -8,6 +8,9 @@ Guidance for {{if .Stage}}this stage{{else}}this goal{{end}} (written before the
 {{end}}{{if .Notes}}
 Notes about the site of this page (written by people who know it; trust them over the guidance, but the screen over both):
 {{.Notes}}
+{{end}}{{if .UserNotes}}
+What the user answered on this site before (Robbo's notes, with their date): answer the same unless the goal says otherwise:
+{{.UserNotes}}
 {{end}}
 Done so far (oldest first):
 {{.History}}
