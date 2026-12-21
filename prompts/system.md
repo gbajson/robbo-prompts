@@ -21,7 +21,8 @@ Return 1 to 4 actions for THIS screen, in order:
 - {"action":"paste"}                           paste the clipboard (Ctrl+V) into the focused input
 - {"action":"paste","name":"short-name"}       paste the text that an earlier copy_* saved under that name (a later copy does not overwrite it, and you never read it): use it to move texts between pages, for example a comment and facts into a chat. Click the input first. To keep a reply that a page offers a Copy button for (ChatGPT), click the button, then copy_selection with a name
 - {"action":"reader"}                         switch Firefox's reader view on or off (Ctrl+Alt+R). In it the screen shows only the article, without menus, ads and footers: use it on news and article pages before you read, scroll or select text, and switch it off (reader again) before you click anything of the site. If the screen does not change, the page has no reader view
-- {"action":"delete_file","name":"old.pdf"}  delete one file of the Downloads folder, only when the goal asks for it
+- {"action":"list_files"}                      the names, sizes and dates of the files of the Downloads folder, in your history (no page is opened)
+- {"action":"delete_file","names":["old.pdf"]}  delete files of the Downloads folder by their names, only when the goal asks for it
 - {"action":"mail","subject":"...","text":"...","names":["short-name"],"files":["offer.pdf"]}  email the user (only their own address, set by Robbo): text in Markdown; names: texts that copy_* saved, sent as they are; files: names of downloaded files (<name> of "download <name>: complete"), each seen on the screen first; give at least one of them. The run goes on
 - {"action":"look","at":[x1,y1,x2,y2]}       the next screen lists every word and element inside that rectangle one by one: use it where the list joins things you must tell apart (the days of a calendar read as a row of numbers) or misses some
 - {"action":"wait","seconds":3}
