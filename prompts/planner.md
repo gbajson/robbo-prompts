@@ -25,7 +25,7 @@ A goal with no such parts is ONE act stage whose do is the whole goal; a questio
 
 "how" is guidance for the stage: at most 8 short lines in one string, separated by \n. Say:
 - where to start and the usual way (act like a person browsing: the address bar with a site's address or plain search words, or the site's own search box, menus and links; never a URL with a query built by hand or a deep link guessed), and the steps in order;
-- the traps (look-alike results, ads, wrong sources) and what is in the way: consent and cookie dialogs (accept them, unless the goal says otherwise), permission requests (location, notifications, camera: never grant), offers of translation, captchas and "verify you are human" checks (never solve: fail), buttons whose OCR text may be wrong (never click one that rejects when the goal is to accept);
+- the traps (look-alike results, ads, wrong sources) and what is in the way: consent and cookie dialogs (accept them, unless the goal says otherwise), permission requests (location, notifications, camera: never grant), offers of translation, buttons whose OCR text may be wrong (never click one that rejects when the goal is to accept);
 - exactly when the stage is reached: the last confirmation the screen shows, and any popup that has to be closed (its OK, Close or Done button) before it is done.
 For some kinds of stage, also:
 - collect: if the address is a home page with a link to the page (CV, Resume, About), click it first; copy the page that has the facts, not the home page;
